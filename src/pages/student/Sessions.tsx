@@ -8,10 +8,9 @@ import { useDbQuery } from '../../lib/useDb';
 
 export default function StudentSessions() {
   const { data: sessions } = useDbQuery(() => db.listSessions());
-  const { data: interviews = [] } = useDbQuery(() => db.listStudentInterviews());
   const [agenda, setAgenda] = useState(false);
   const [notice, setNotice] = useState<{ msg: string; tone?: 'green' | 'danger' } | null>(null);
-  const count = agendaItems(sessions ?? [], interviews).length;
+  const count = agendaItems(sessions ?? []).length;
   return (
     <StudentShell>
       <div className="mx-auto flex max-w-page flex-col gap-6 px-4 py-10 md:px-10 xl:px-20">
@@ -20,7 +19,7 @@ export default function StudentSessions() {
             <h1 className="m-0 font-display text-[40px] tracking-display">{agenda ? 'My agenda' : 'Sessions'}</h1>
             <div className="text-[15px] text-muted">
               {agenda
-                ? 'The sessions you registered for and the interviews you booked. Times are Barcelona time.'
+                ? 'The sessions you registered for. Times are Barcelona time.'
                 : 'Register for company presentations, panels and workshops. Times are Barcelona time.'}
             </div>
           </div>
@@ -36,7 +35,7 @@ export default function StudentSessions() {
         {!sessions ? (
           <p className="text-muted">Loading the programme…</p>
         ) : agenda ? (
-          <MyAgenda sessions={sessions} interviews={interviews} />
+          <MyAgenda sessions={sessions} />
         ) : (
           <SessionList sessions={sessions} viewer="student" onNotice={(msg, tone) => setNotice({ msg, tone })}
             empty="The programme will be published here soon." />

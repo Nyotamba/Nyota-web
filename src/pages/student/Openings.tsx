@@ -54,8 +54,7 @@ export default function StudentOpenings() {
           <div className="flex flex-1 flex-col gap-1">
             <h1 className="m-0 font-display text-[40px] tracking-display">Openings</h1>
             <div className="max-w-[70ch] text-[15px] text-muted">
-              Roles the companies of the fair are hiring for. Click “I’m interested”: the company sees your verified profile and can
-              request an interview.
+              Roles the companies of the fair are hiring for. Click “I’m interested”: the company sees your verified profile.
             </div>
           </div>
           <div role="group" aria-label="Show" className="grid grid-cols-2 overflow-hidden rounded-field border border-line-strong">

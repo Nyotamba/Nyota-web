@@ -7,7 +7,7 @@ import { DemandSupply } from './DashboardViews';
 
 // How much each action says about real interest.
 type Weights = Partial<Record<InsightSignal['kind'], number>>;
-const COMPANY_WEIGHT: Weights = { profile_view: 1, cv_view: 2, shortlist: 3, interview_request: 5 };
+const COMPANY_WEIGHT: Weights = { profile_view: 1, cv_view: 2, shortlist: 3 };
 const STUDENT_WEIGHT: Weights = { company_click: 1, session_register: 2, opening_interest: 3, session_attend: 3 };
 type Direction = 'company_to_candidate' | 'candidate_to_company';
 const expBucket = (y: number | null) => (y === null ? 'Not answered' : y <= 2 ? '0–2 years' : y <= 5 ? '3–5 years' : y <= 9 ? '6–9 years' : '10+ years');
@@ -90,7 +90,7 @@ export default function AdminInsights({ embedded = false }: { embedded?: boolean
           <>
             <section aria-label="Activity" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <Tile label="Companies → profiles" value={count('profile_view')} sub={`profile views · ${count('cv_view')} CV views`} />
-              <Tile label="Shortlists & requests" value={count('shortlist') + count('interview_request')} sub={`${count('shortlist')} shortlisted · ${count('interview_request')} interview requests`} />
+              <Tile label="Shortlists" value={count('shortlist')} sub="profiles added to a company shortlist" />
               <Tile label="Students → companies" value={count('company_click') + count('opening_interest')} sub={`${count('opening_interest')} interests in openings · ${count('company_click')} clicks`} />
               <Tile label="Sessions" value={count('session_register')} sub={`registrations · ${count('session_attend')} attended`} />
             </section>
@@ -119,7 +119,7 @@ function AllCompanies({ list, poolFor, dir, setDir }: {
       </Section>
       <Section title="Which companies go with which profiles"
         sub={dir === 'company_to_candidate'
-          ? 'For each kind of company (rows), the profiles it looks at (columns). ×2.0 = twice as much attention as these profiles weigh in the verified pool. Weights: profile view 1, CV 2, shortlist 3, interview request 5.'
+          ? 'For each kind of company (rows), the profiles it looks at (columns). ×2.0 = twice as much attention as these profiles weigh in the verified pool. Weights: profile view 1, CV 2, shortlist 3.'
           : 'For each kind of company (rows), the students who go to it (columns). ×2.0 = twice as many as these students weigh in the pool. Weights: click 1, session registration 2, interest in an opening 3, attended 3.'}
         right={
           <div role="group" aria-label="Direction" className="grid grid-cols-2 overflow-hidden rounded-field border border-line-strong">
@@ -285,7 +285,7 @@ function CompanyDetail({ list, poolFor }: { list: InsightSignal[]; poolFor: (d: 
         <span><span className="text-muted">Hires for</span> <strong>{s0?.companyHiringFor.join(', ') || '—'}</strong></span>
         <span><span className="text-muted">Countries</span> <strong>{own.join(', ') || '—'}</strong></span>
       </div>
-      <Section title="What this company looks at" sub="Weighted by action: profile view 1, CV 2, shortlist 3, interview request 5. Lift = share of its attention vs share of the verified pool.">
+      <Section title="What this company looks at" sub="Weighted by action: profile view 1, CV 2, shortlist 3. Lift = share of its attention vs share of the verified pool.">
         {c2c.length === 0 ? <Empty>This company has not looked at profiles yet.</Empty> : (
           <>
             <RoleFit sig={c2c} pool={poolFor('company_to_candidate')} w={COMPANY_WEIGHT} />

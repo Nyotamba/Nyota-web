@@ -6,7 +6,7 @@ import { useDbQuery } from '../../lib/useDb';
 import { useSession } from '../../App';
 import { MarketTrends, companyFit } from '../../components/StudentInsights';
 
-type Filter = 'all' | 'interviews' | 'openings' | 'sessions';
+type Filter = 'all' | 'openings' | 'sessions';
 type Sort = 'match' | 'name';
 
 export default function StudentCompanies() {
@@ -21,12 +21,11 @@ export default function StudentCompanies() {
   const all = [...(companies ?? [])].sort((a, b) => (sort === 'match' ? (fit(b)?.score ?? 0) - (fit(a)?.score ?? 0) : 0) || a.name.localeCompare(b.name));
   const needle = q.trim().toLowerCase();
   const list = all.filter((c) =>
-    (filter === 'all' || (filter === 'interviews' ? c.interviewSlots > 0 : filter === 'openings' ? c.openings > 0 : c.sessions.length > 0)) &&
+    (filter === 'all' || (filter === 'openings' ? c.openings > 0 : c.sessions.length > 0)) &&
     (!needle || [c.name, c.sector, c.locations, c.about].join(' ').toLowerCase().includes(needle)));
   const filters: [Filter, string][] = [
     ['all', `All · ${all.length}`],
     ['sessions', `Presenting · ${all.filter((c) => c.sessions.length > 0).length}`],
-    ['interviews', `Interviewing · ${all.filter((c) => c.interviewSlots > 0).length}`],
     ['openings', `Hiring · ${all.filter((c) => c.openings > 0).length}`],
   ];
 
@@ -36,8 +35,8 @@ export default function StudentCompanies() {
         <div className="flex flex-col gap-1">
           <h1 className="m-0 font-display text-[40px] tracking-display">Companies</h1>
           <div className="max-w-[70ch] text-[15px] text-muted">
-            The companies at the Nyota Africa Career Fair: what they do, when they present, whether they run interviews, and the
-            roles they are hiring for. Times are Barcelona time.
+            The companies at the Nyota Africa Career Fair: what they do, when they present and the roles they are
+            hiring for. Times are Barcelona time.
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">

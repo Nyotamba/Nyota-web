@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { db, type FairCompany } from '../lib/db';
 import { isoToFairInput } from '../lib/time';
-import { Badge } from './Badge';
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', day: 'numeric', month: 'short' });
 const hm = (iso: string) => isoToFairInput(iso).slice(11, 16);
@@ -9,7 +8,6 @@ const initials = (name: string) => name.replace(/\(.*?\)/g, '').split(/\s+/).fil
 
 /** One company of the fair, as students see it (also the company's own preview). */
 export function CompanyCard({ c, links = true }: { c: FairCompany; links?: boolean }) {
-  const interviews = c.interviewSlots > 0;
   return (
     <article className="card flex flex-col gap-5 p-6">
       <div className="flex items-start gap-4">
@@ -48,20 +46,6 @@ export function CompanyCard({ c, links = true }: { c: FairCompany; links?: boole
               </span>
             ))}
             {links && c.sessions.length > 0 && <Link to="/student/sessions" className="text-[13px] font-semibold" onClick={() => db.logEvent('company_click', c.id, { action: 'sessions' })}>Register →</Link>}
-          </dd>
-        </div>
-        <div className="flex flex-col gap-1.5 rounded-xl bg-offwhite p-4">
-          <dt className="overline">Interviews</dt>
-          <dd className="m-0 flex flex-col gap-1.5 text-sm">
-            {interviews ? <span className="self-start"><Badge tone="green" check>Yes</Badge></span> : <span className="text-muted">Not planned yet</span>}
-            {c.interviewDays.map((d) => (
-              <span key={d.day} className="font-semibold tabular-nums">{day(d.from)} · {hm(d.from)}–{hm(d.to)}</span>
-            ))}
-            {interviews && (
-              <span className="text-[13px] leading-snug text-muted">
-                {c.freeSlots} free slot{c.freeSlots === 1 ? '' : 's'}. On invitation: the company asks you after seeing your profile.
-              </span>
-            )}
           </dd>
         </div>
         <div className="flex flex-col gap-1.5 rounded-xl bg-offwhite p-4">

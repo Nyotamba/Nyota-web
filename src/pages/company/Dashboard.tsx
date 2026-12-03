@@ -27,7 +27,7 @@ export function CompanyDashboardBody({ companyId }: { companyId: string }) {
         {!d && !error && <p className="text-muted">Loading figures…</p>}
         {d && (
           <>
-            <section aria-label="Key figures" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <section aria-label="Key figures" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <Tile label="Verified profiles" value={d.visibleCandidates} sub="students you can see and contact"
                 action={<Link to="/company/candidates" className="text-sm font-semibold">Browse</Link>} />
               <Tile label="Interested in your roles" value={d.interestedPeople}
@@ -35,19 +35,14 @@ export function CompanyDashboardBody({ companyId }: { companyId: string }) {
                 action={<Link to="/company/candidates?view=interested" className="text-sm font-semibold">See them</Link>} />
               <Tile label="Shortlisted" value={d.shortlisted} sub={`${d.profilesOpened} profiles opened · ${d.cvViews} CV views`}
                 action={<Link to="/company/candidates?view=shortlist" className="text-sm font-semibold">Open shortlist</Link>} />
-              <Tile label="Interviews booked" value={d.slotsBooked}
-                sub={`${d.slots} slot${d.slots === 1 ? '' : 's'} offered · ${d.interviewRequests} request${d.interviewRequests === 1 ? '' : 's'} sent`}
-                action={<Link to="/company/meetings" className="text-sm font-semibold">Manage slots</Link>} />
             </section>
 
             <section aria-labelledby="funnel-title" className="card flex flex-col gap-4 p-6">
-              <h2 id="funnel-title" className="m-0 text-lg font-bold">From profile to interview</h2>
+              <h2 id="funnel-title" className="m-0 text-lg font-bold">From profile to shortlist</h2>
               <Funnel steps={[
                 ['Verified profiles', d.visibleCandidates],
                 ['Interested in your roles', d.interestedPeople],
                 ['Shortlisted', d.shortlisted],
-                ['Interview requests', d.interviewRequests],
-                ['Interviews booked', d.slotsBooked],
               ]} />
             </section>
 

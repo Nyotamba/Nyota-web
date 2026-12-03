@@ -53,8 +53,7 @@ export function OpeningsManager({ companyId }: { companyId: string }) {
           <div className="flex flex-col gap-1">
             <h1 className="m-0 font-display text-[40px] tracking-display">Openings</h1>
             <div className="max-w-[75ch] text-[15px] text-muted">
-              Post the roles you are hiring for. Students click “I’m interested”; you see their verified profiles here and can request
-              an interview.
+              Post the roles you are hiring for. Students click “I’m interested”; you see their verified profiles here.
             </div>
           </div>
           {error && <p className="card m-0 p-6 text-danger">The openings could not load: {error.message}</p>}

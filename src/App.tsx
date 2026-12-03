@@ -24,7 +24,6 @@ import Privacy from './pages/Privacy';
 import { ForCompanies, ForStudents } from './pages/Audience';
 import RegisterCompany from './pages/RegisterCompany';
 import StudentSessions from './pages/student/Sessions';
-import StudentInterviews from './pages/student/Interviews';
 import StudentAccount from './pages/student/Account';
 import SessionRoom from './pages/student/SessionRoom';
 import CompanyMeetings from './pages/company/Meetings';
@@ -77,7 +76,7 @@ export default function App() {
           <Route path="/student/openings" element={<Guard role="student"><StudentOpenings /></Guard>} />
           <Route path="/student/sessions" element={<Guard role="student"><StudentSessions /></Guard>} />
           <Route path="/student/sessions/:id/live" element={<Guard role="student"><SessionRoom /></Guard>} />
-          <Route path="/student/meetings" element={<Guard role="student"><StudentInterviews /></Guard>} />
+          <Route path="/student/meetings" element={<Navigate to="/student/sessions" replace />} />
           <Route path="/student/account" element={<Guard role="student"><StudentAccount /></Guard>} />
 
           <Route path="/company/candidates" element={<Guard role="company"><CompanyCandidates /></Guard>} />

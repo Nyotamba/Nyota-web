@@ -14,7 +14,6 @@ export function CompanyInsights({ companyId }: { companyId: string }) {
   const { data: cands = [] } = useDbQuery(() => db.listVisibleCandidates());
   const { data: openings = [] } = useDbQuery(() => db.listOpenings());
   const { data: seen = [] } = useDbQuery(() => db.listSeenCandidates());
-  const { data: requests = [] } = useDbQuery(() => db.listInterviewRequests(companyId), [companyId]);
   const { data: me } = useDbQuery(() => db.getCompany(companyId), [companyId]);
   const mine = openings.filter((o) => o.isMine && o.companyId === companyId && o.published);
   const { data: interest = [] } = useDbQuery(async () => {
@@ -29,7 +28,6 @@ export function CompanyInsights({ companyId }: { companyId: string }) {
       <Matches cands={cands} openings={mine} hiringFor={me?.hiringFor ?? []} seen={new Set(seen)} />
       <div className="grid items-start gap-6 xl:grid-cols-2">
         <WhoLikesYou people={cands.filter((c) => interest.some((i) => i.candidateId === c.id))} />
-        <ResponseTime interest={interest} requests={requests} cands={cands} />
       </div>
     </>
   );
@@ -137,39 +135,6 @@ function WhoLikesYou({ people }: { people: Candidate[] }) {
           </div>
         </div>
       ))}
-    </Card>
-  );
-}
-
-/** 12 · How fast you answer interested students. */
-function ResponseTime({ interest, requests, cands }: { interest: { candidateId: string; at: string }[]; requests: { candidateId: string; createdAt: string }[]; cands: Candidate[] }) {
-  const first = new Map<string, string>();
-  interest.forEach((i) => (!first.has(i.candidateId) || i.at < first.get(i.candidateId)!) && first.set(i.candidateId, i.at));
-  const delays: number[] = [];
-  const waiting: string[] = [];
-  first.forEach((at, id) => {
-    const r = requests.find((x) => x.candidateId === id);
-    if (r) delays.push(Math.max(0, Date.parse(r.createdAt) - Date.parse(at)) / 3_600_000);
-    else waiting.push(id);
-  });
-  delays.sort((a, b) => a - b);
-  const median = delays.length ? delays[Math.floor(delays.length / 2)] : null;
-  const fmt = (h: number) => (h < 24 ? `${Math.round(h)} h` : `${Math.round(h / 24)} days`);
-  return (
-    <Card title="Your response time" sub="Time between a student’s interest and your interview request.">
-      <div className="flex flex-wrap gap-6">
-        <span className="flex flex-col"><span className="text-[13px] font-semibold text-muted">Median</span><span className="font-display text-[32px] leading-none">{median === null ? '—' : fmt(median)}</span></span>
-        <span className="flex flex-col"><span className="text-[13px] font-semibold text-muted">Answered</span><span className="font-display text-[32px] leading-none">{delays.length}</span></span>
-        <span className="flex flex-col"><span className="text-[13px] font-semibold text-muted">Still waiting</span><span className={`font-display text-[32px] leading-none ${waiting.length ? 'text-danger' : ''}`}>{waiting.length}</span></span>
-      </div>
-      {waiting.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {waiting.slice(0, 8).map((id) => {
-            const c = cands.find((x) => x.id === id);
-            return c ? <Link key={id} to={`/company/candidates/${id}`} className="rounded-full border border-line-strong px-2.5 py-1 text-[13px] font-semibold no-underline">{fullName(c)}</Link> : null;
-          })}
-        </div>
-      )}
     </Card>
   );
 }

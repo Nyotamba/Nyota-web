@@ -12,7 +12,7 @@ export function CompanyShell({ children }: { children: ReactNode }) {
   const tabs = [
     { to: '/company/page', label: 'Profile' },
     { to: '/company/dashboard', label: 'Dashboard' },
-    { to: '/company/meetings', label: 'Sessions & interviews' },
+    { to: '/company/meetings', label: 'Sessions' },
     { to: '/company/openings', label: 'Openings' },
     { to: '/company/candidates', label: shortlist?.length ? `Candidates · ★${shortlist.length}` : 'Candidates' },
   ];

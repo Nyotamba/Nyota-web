@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { FairSession, StudentInterview } from '../lib/db';
+import type { FairSession } from '../lib/db';
 import { fairDayKey, isoToFairInput, joinWindow } from '../lib/time';
 import { downloadIcs, type CalendarEvent } from '../lib/calendar';
 import { ORGANISER_NAME } from '../config/constants';
@@ -8,7 +8,6 @@ import { Calendar } from './icons';
 
 interface Item {
   key: string;
-  kind: 'Session' | 'Interview';
   title: string;
   host: string;
   startsAt: string;
@@ -33,15 +32,11 @@ const range = (i: Item) => `${hm(i.startsAt)}–${hm(new Date(end(i)).toISOStrin
 const dayLabel = (iso: string, opts: Intl.DateTimeFormatOptions) =>
   new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Europe/Madrid', ...opts });
 
-export function agendaItems(sessions: FairSession[], interviews: StudentInterview[]): Item[] {
+export function agendaItems(sessions: FairSession[]): Item[] {
   return [
     ...sessions.filter((s) => s.isRegistered).map((s) => ({
-      key: s.id, kind: 'Session' as const, title: s.title, host: s.companyName ?? ORGANISER_NAME,
+      key: s.id, title: s.title, host: s.companyName ?? ORGANISER_NAME,
       startsAt: s.startsAt, durationMin: s.durationMin, sessionId: s.id, attended: s.hasAttended,
-    })),
-    ...interviews.filter((i) => i.booked).map((i) => ({
-      key: i.booked!.slotId, kind: 'Interview' as const, title: `Interview with ${i.companyName}`, host: i.companyName,
-      startsAt: i.booked!.startsAt, durationMin: i.booked!.durationMin,
     })),
   ].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
 }
@@ -68,14 +63,14 @@ function placeDay(items: Item[]): Placed[] {
   return out;
 }
 
-/** The student's own programme for the fair: registered sessions and booked interviews, day by day. */
-export function MyAgenda({ sessions, interviews }: { sessions: FairSession[]; interviews: StudentInterview[] }) {
-  const items = agendaItems(sessions, interviews);
+/** The student's own programme for the fair: registered sessions, day by day. */
+export function MyAgenda({ sessions }: { sessions: FairSession[] }) {
+  const items = agendaItems(sessions);
   if (items.length === 0) {
     return (
       <div className="card flex flex-col items-start gap-2 p-7 text-[15px] text-muted">
         <span className="text-lg font-bold text-ink">Your agenda is empty</span>
-        Register for sessions in “All sessions” and book your interviews: they all appear here, day by day.
+        Register for sessions in “All sessions”: they appear here, day by day.
       </div>
     );
   }
@@ -94,8 +89,8 @@ export function MyAgenda({ sessions, interviews }: { sessions: FairSession[]; in
   const hours = Array.from({ length: lastHour - firstHour }, (_, n) => firstHour + n);
   const events: CalendarEvent[] = items.map((i) => ({
     title: i.title, startsAt: i.startsAt, durationMin: i.durationMin,
-    pagePath: i.kind === 'Session' ? '/student/sessions' : '/student/interviews',
-    details: `${i.kind} with ${i.host} at the Nyota Africa Career Fair.`,
+    pagePath: '/student/sessions',
+    details: `Session with ${i.host} at the Nyota Africa Career Fair.`,
   }));
   const minutes = items.reduce((t, i) => t + i.durationMin, 0);
   const cols = { gridTemplateColumns: `56px repeat(${days.length}, minmax(0, 1fr))` };
@@ -107,10 +102,6 @@ export function MyAgenda({ sessions, interviews }: { sessions: FairSession[]; in
           <div><dt className="inline">Events </dt><dd className="m-0 inline font-bold text-ink">{items.length}</dd></div>
           <div><dt className="inline">Days </dt><dd className="m-0 inline font-bold text-ink">{days.length}</dd></div>
           <div><dt className="inline">Total </dt><dd className="m-0 inline font-bold text-ink">{Math.floor(minutes / 60)} h {String(minutes % 60).padStart(2, '0')}</dd></div>
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-green" />Session</span>
-            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-orange" />Interview</span>
-          </div>
         </dl>
         <button type="button" className="btn-secondary flex items-center gap-2 text-sm" onClick={() => downloadIcs(events, 'nyota-agenda.ics')}>
           <Calendar size={16} />Add all to my calendar
@@ -122,7 +113,7 @@ export function MyAgenda({ sessions, interviews }: { sessions: FairSession[]; in
           <strong className="text-danger">Clash · </strong>
           <strong>{a.title}</strong> and <strong>{b.title}</strong> overlap
           from {hm(b.startsAt)} to {hm(new Date(Math.min(end(a), end(b))).toISOString())}.
-          Cancel one, or ask the company to move the interview.
+          Cancel one of them.
         </p>
       ))}
 
@@ -188,7 +179,7 @@ export function MyAgenda({ sessions, interviews }: { sessions: FairSession[]; in
 
 function Block({ item: i, clash, compact = false }: { item: Item; clash: boolean; compact?: boolean }) {
   const w = joinWindow(i.startsAt, i.durationMin);
-  const tone = i.kind === 'Interview' ? 'border-l-orange bg-[#FFF3E8]' : 'border-l-green bg-[#EAF2EC]';
+  const tone = 'border-l-green bg-[#EAF2EC]';
   return (
     <div className={`flex h-full flex-col gap-0.5 overflow-hidden rounded-lg border border-l-4 px-3 py-2 ${tone}
       ${clash ? 'border-danger' : 'border-transparent'} ${w.over && !i.attended ? 'opacity-55' : ''} ${w.open ? 'ring-2 ring-green' : ''}`}>
@@ -197,9 +188,9 @@ function Block({ item: i, clash, compact = false }: { item: Item; clash: boolean
         {i.attended && <Badge tone="green" check>Present</Badge>}
       </span>
       <span className={`font-semibold leading-snug text-ink ${compact ? 'line-clamp-2 text-[13px]' : 'line-clamp-3 text-[14px]'}`}>{i.title}</span>
-      {!compact && <span className="truncate text-[12px] text-muted">{i.kind === 'Session' ? i.host : 'Interview'}</span>}
+      {!compact && <span className="truncate text-[12px] text-muted">{i.host}</span>}
       {w.open && !i.attended && (
-        <Link to={i.sessionId ? `/student/sessions/${i.sessionId}/live` : '/student/interviews'} className="text-[13px] font-bold">
+        <Link to={`/student/sessions/${i.sessionId}/live`} className="text-[13px] font-bold">
           Live now → join
         </Link>
       )}

@@ -83,11 +83,10 @@ function Body({ d }: { d: Dashboard }) {
             <h2 className="m-0 text-lg font-bold">Company activity</h2>
             <p className="m-0 text-sm text-muted">Totals across all companies since the start.</p>
           </div>
-          <dl className="m-0 grid grid-cols-3 gap-4">
+          <dl className="m-0 grid grid-cols-2 gap-4">
             {[
               ['CVs opened', d.activity.cvViews],
               ['Shortlisted', d.activity.shortlisted],
-              ['Interview requests', d.activity.interviewRequests],
             ].map(([k, v]) => (
               <div key={k as string} className="flex flex-col gap-1 rounded-xl bg-offwhite p-4">
                 <dt className="text-[13px] text-muted">{k}</dt>
@@ -112,12 +111,11 @@ function Body({ d }: { d: Dashboard }) {
                 <th scope="col" className="px-5 py-3.5 text-right">Members signed in</th>
                 <th scope="col" className="px-5 py-3.5 text-right">CVs opened</th>
                 <th scope="col" className="px-5 py-3.5 text-right">Shortlisted</th>
-                <th scope="col" className="px-5 py-3.5 text-right">Interview requests</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
               {d.perCompany.length === 0 && (
-                <tr><td colSpan={5} className="px-5 py-8 text-center text-muted">No company yet. Add one from the Companies tab.</td></tr>
+                <tr><td colSpan={4} className="px-5 py-8 text-center text-muted">No company yet. Add one from the Companies tab.</td></tr>
               )}
               {d.perCompany.map((c) => (
                 <tr key={c.name} className="border-b border-line-soft last:border-b-0">
@@ -125,7 +123,6 @@ function Body({ d }: { d: Dashboard }) {
                   <td className="px-5 py-3.5 text-right">{c.accepted} / {c.invited}</td>
                   <td className="px-5 py-3.5 text-right">{c.cvViews}</td>
                   <td className="px-5 py-3.5 text-right">{c.shortlisted}</td>
-                  <td className="px-5 py-3.5 text-right">{c.interviewRequests}</td>
                 </tr>
               ))}
             </tbody>

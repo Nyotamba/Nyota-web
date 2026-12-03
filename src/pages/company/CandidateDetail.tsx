@@ -7,7 +7,7 @@ import { Notice } from '../../components/Notice';
 import { db } from '../../lib/db';
 import { useDbQuery } from '../../lib/useDb';
 import { useSession } from '../../App';
-import { formatDate, fullName, isVisible } from '../../lib/candidate';
+import { isVisible } from '../../lib/candidate';
 import { useSettings } from '../../lib/useSettings';
 import { companyAccessEnd, companyAccessOpen, formatAccessEnd } from '../../lib/access';
 
@@ -16,7 +16,6 @@ export default function CompanyCandidateDetail() {
   const companyId = useSession()!.companyId!;
   const { data: c, loading } = useDbQuery(() => db.getCandidate(id), [id]);
   const { data: shortlist = [] } = useDbQuery(() => db.listShortlist(companyId), [companyId]);
-  const { data: requests = [] } = useDbQuery(() => db.listInterviewRequests(companyId), [companyId]);
   const { data: outcomes = {} } = useDbQuery(() => db.listOutcomes(companyId), [companyId]);
   const [notice, setNotice] = useState<string | null>(null);
   const S = useSettings();
@@ -45,7 +44,6 @@ export default function CompanyCandidateDetail() {
   }
 
   const on = shortlist.includes(c.id);
-  const requested = requests.find((r) => r.candidateId === c.id);
   const actions = (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap gap-2.5">
@@ -53,13 +51,7 @@ export default function CompanyCandidateDetail() {
           className={`btn flex-1 rounded-xl border px-4 text-[15px] ${on ? 'border-ink bg-surface text-ink' : 'border-line-strong bg-surface text-ink hover:border-ink'}`}>
           <Star fill={on ? '#FD790C' : 'none'} />{on ? 'Shortlisted' : 'Shortlist'}
         </button>
-        <button type="button" disabled={Boolean(requested)}
-          onClick={async () => { await db.requestInterview(companyId, c.id); setNotice(`Interview request sent to ${fullName(c)}`); }}
-          className="btn flex-1 rounded-xl bg-ink px-4 text-[15px] text-offwhite hover:bg-green disabled:bg-line disabled:text-muted">
-          {requested ? 'Interview requested' : 'Request interview'}
-        </button>
       </div>
-      {requested && <p className="m-0 text-[13px] text-muted">Requested on {formatDate(requested.createdAt)}. The candidate picks an interview slot during the fair.</p>}
       <div role="group" aria-label="Outcome" className="flex flex-wrap items-center gap-2 border-t border-line-soft pt-3 text-sm">
         <span className="font-semibold">Outcome</span>
         {([['offer', 'Offer made'], ['hired', 'Hired']] as const).map(([v, label]) => {

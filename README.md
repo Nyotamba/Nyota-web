@@ -1,7 +1,10 @@
 # Nyota — the IESE Africa Business Club career fair platform
 
 Nyota connects MBA students with companies hiring for Africa: verified student profiles and CVs, company pages,
-openings, virtual sessions with automatic attendance, 1:1 interviews, and dashboards for the club, companies and students.
+openings, virtual sessions with automatic attendance, and dashboards for the club, companies and students.
+
+1:1 interviews booked through the platform were removed in December 2026. Their tables (`interview_requests`,
+`interview_slots`) and the `send-interview-invite` edge function are still in Supabase, unused; git history has the screens.
 
 This README is written for **the next team running Nyota**. Read sections 1 to 4 before your first fair.
 
@@ -179,8 +182,8 @@ The advanced company insights (benchmark, matching profiles, talent pool) are sw
 ```
 src/
   App.tsx                 routes and sign-in guards
-  pages/student/          My profile, Companies, Sessions (+ agenda, live room), Interviews, Openings, Account
-  pages/company/          Profile, Dashboard, Sessions & interviews, Openings, Candidates
+  pages/student/          My profile, Companies, Sessions (+ agenda, live room), Openings, Account
+  pages/company/          Profile, Dashboard, Sessions, Openings, Candidates
   pages/admin/            Verification, Candidates, Sessions, Companies (+ company space), Dashboard, Admins, Settings
   components/             shared pieces (cards, tables, map, talent pool, agenda…)
   lib/db/                 NyotaDb interface + Supabase and demo implementations, demo seed data

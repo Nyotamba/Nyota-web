@@ -23,7 +23,6 @@ export function ReachAndOutcomes() {
     ['Verified and shared', r.length],
     ['Opened by a company', r.filter((x) => x.profileViews + x.cvViews > 0).length],
     ['Shortlisted', r.filter((x) => x.shortlists > 0).length],
-    ['Interview requested', r.filter((x) => x.requests > 0).length],
     ['Offer or hire', r.filter((x) => x.outcome).length],
   ];
   const offers = reach.filter((x) => x.outcome === 'offer').length;
@@ -165,7 +164,7 @@ export function FollowUp() {
   const name = (id: string) => companies?.find((c) => c.id === id)?.name ?? '—';
   const rows = (activity ?? []).map((a) => {
     const actions = a.profileViews + a.cvViews + a.shortlists + a.requests + a.openings;
-    const issue = a.signedIn === 0 ? 'Nobody signed in' : actions === 0 ? 'Signed in, did nothing' : a.openings === 0 ? 'No opening posted' : a.slots === 0 ? 'No interview slot' : null;
+    const issue = a.signedIn === 0 ? 'Nobody signed in' : actions === 0 ? 'Signed in, did nothing' : a.openings === 0 ? 'No opening posted' : null;
     return { ...a, actions, issue };
   }).sort((a, b) => a.actions - b.actions);
   const reachBy = new Map((reach ?? []).map((r) => [r.candidateId, r]));

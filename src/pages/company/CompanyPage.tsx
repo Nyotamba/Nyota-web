@@ -55,7 +55,7 @@ export function CompanyProfileEditor({ companyId }: { companyId: string }) {
           <div className="flex flex-col gap-1">
             <h1 className="m-0 font-display text-[40px] tracking-display">Company profile</h1>
             <div className="max-w-[70ch] text-[15px] text-muted">
-              This is how students see you in “Companies”. Your presentations, interview days and openings are added on their own.
+              This is how students see you in “Companies”. Your presentations and openings are added on their own.
             </div>
           </div>
           {missing.length > 0 && (

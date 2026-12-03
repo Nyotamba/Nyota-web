@@ -6,7 +6,6 @@ export const studentTabs = [
   { to: '/student/profile', label: 'My profile' },
   { to: '/student/companies', label: 'Companies' },
   { to: '/student/sessions', label: 'Sessions' },
-  { to: '/student/meetings', label: 'Interviews' },
   { to: '/student/openings', label: 'Openings' },
   { to: '/student/account', label: 'Account' },
 ];
