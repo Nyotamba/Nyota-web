@@ -8,6 +8,8 @@ import { db } from '../../lib/db';
 import { useDbQuery } from '../../lib/useDb';
 import { useSession } from '../../App';
 import { formatDate, fullName, isVisible } from '../../lib/candidate';
+import { useSettings } from '../../lib/useSettings';
+import { companyAccessEnd, companyAccessOpen, formatAccessEnd } from '../../lib/access';
 
 export default function CompanyCandidateDetail() {
   const { id = '' } = useParams();
@@ -17,6 +19,9 @@ export default function CompanyCandidateDetail() {
   const { data: requests = [] } = useDbQuery(() => db.listInterviewRequests(companyId), [companyId]);
   const { data: outcomes = {} } = useDbQuery(() => db.listOutcomes(companyId), [companyId]);
   const [notice, setNotice] = useState<string | null>(null);
+  const S = useSettings();
+  const accessEnd = companyAccessEnd(S);
+  const accessOpen = companyAccessOpen(S);
   // Insights: which profiles companies open (anonymous aggregates for the club).
   useEffect(() => { if (id) db.logEvent('profile_view', id); }, [id]);
 
@@ -24,12 +29,16 @@ export default function CompanyCandidateDetail() {
 
   if (loading) return <CompanyShell><p className="p-10 text-muted">Loading…</p></CompanyShell>;
   // Companies only ever see consented, verified profiles.
-  if (!c || !isVisible(c)) {
+  if (!c || !isVisible(c) || !accessOpen) {
     return (
       <CompanyShell>
         <div className="mx-auto flex max-w-page flex-col gap-4 px-4 py-10 md:px-10">
           {back}
-          <p className="card m-0 max-w-[560px] p-7 text-base text-muted">This profile is not available. The candidate may have withdrawn their consent.</p>
+          <p className="card m-0 max-w-[560px] p-7 text-base text-muted">
+            {!accessOpen && accessEnd
+              ? `Access to candidate profiles and CVs ended on ${formatAccessEnd(accessEnd)}.`
+              : 'This profile is not available. The candidate may have withdrawn their consent.'}
+          </p>
         </div>
       </CompanyShell>
     );

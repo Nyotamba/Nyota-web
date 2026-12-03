@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { PublicShell } from '../components/PublicShell';
 import { db, type CompanyRegistrationInput } from '../lib/db';
 import { COMPANY_DEADLINE, PROFILES_OPEN } from '../config/constants';
+import { useSettings } from '../lib/useSettings';
+import { companyAccessEnd, companyAccessOpen, formatAccessEnd } from '../lib/access';
 
 const EMPTY: CompanyRegistrationInput = { companyName: '', contactName: '', email: '', jobTitle: '', website: '', sector: '', hiringCountries: '', message: '' };
 
@@ -12,6 +14,8 @@ export default function RegisterCompany() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const S = useSettings();
+  const accessEnd = companyAccessEnd(S);
   const set = (k: keyof CompanyRegistrationInput, v: string) => setF((x) => ({ ...x, [k]: v }));
 
   const submit = async (e: FormEvent) => {
@@ -79,6 +83,14 @@ export default function RegisterCompany() {
                 <label className="label" htmlFor="rc-msg">Message <span className="font-normal text-muted">(optional)</span>
                   <textarea id="rc-msg" rows={3} maxLength={1000} className="field" value={f.message} onChange={(e) => set('message', e.target.value)} />
                 </label>
+                <div className="flex flex-col gap-1 rounded-xl bg-offwhite p-4 text-sm leading-relaxed">
+                  <strong className="text-ink">Who receives your data</strong>
+                  <span className="text-muted">
+                    {S.data_sharing_companies}
+                    {accessEnd && companyAccessOpen(S) && ` You can see candidate profiles and CVs until ${formatAccessEnd(accessEnd)}.`}{' '}
+                    <Link to="/privacy" className="font-semibold">Read the privacy notice</Link>.
+                  </span>
+                </div>
                 <button type="submit" disabled={busy} className="btn-primary">{busy ? 'Sending…' : 'Register your company'}</button>
                 {error && <p role="alert" className="m-0 rounded-field bg-sand px-4 py-3 text-sm text-danger">{error}</p>}
               </form>

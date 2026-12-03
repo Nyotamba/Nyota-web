@@ -11,9 +11,14 @@ import { applyFilters, emptyFilters } from '../../lib/candidate';
 import { PAGE_SIZE } from '../../config/constants';
 import { useProfileOptions } from '../../lib/useOptions';
 import { parseCountries } from '../../components/TalentPool';
+import { useSettings } from '../../lib/useSettings';
+import { companyAccessEnd, companyAccessOpen, formatAccessEnd } from '../../lib/access';
 
 export default function CompanyCandidates() {
   const companyId = useSession()!.companyId!;
+  const S = useSettings();
+  const accessEnd = companyAccessEnd(S);
+  const accessOpen = companyAccessOpen(S);
   const { data: all } = useDbQuery(() => db.listVisibleCandidates());
   const { data: shortlist = [] } = useDbQuery(() => db.listShortlist(companyId), [companyId]);
   const { functions: FUNCTIONS, sectors: SECTORS, languages: LANGUAGES } = useProfileOptions();
@@ -109,6 +114,13 @@ export default function CompanyCandidates() {
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col gap-5 px-4 py-9 md:px-10">
+          {accessEnd && (
+            <p role="status" className={`m-0 rounded-field px-4 py-3 text-sm ${accessOpen ? 'bg-sand text-ink' : 'bg-sand font-semibold text-danger'}`}>
+              {accessOpen
+                ? `You can see candidate profiles and CVs until ${formatAccessEnd(accessEnd)}.`
+                : `Access to candidate profiles and CVs ended on ${formatAccessEnd(accessEnd)}, ${S.company_access_months} months after the fair.`}
+            </p>
+          )}
           <div className="flex flex-wrap items-end gap-4">
             <div className="flex flex-1 flex-col gap-1">
               <h1 className="m-0 font-display text-[40px] font-normal tracking-display">{view === 'shortlist' ? 'Shortlist' : view === 'interested' ? 'Interested in your roles' : 'Candidates'}</h1>

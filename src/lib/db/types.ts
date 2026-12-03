@@ -347,6 +347,10 @@ export interface SiteSettings {
   consent_text: string;
   hero_title: string;
   hero_text: string;
+  fair_end_date: string; // YYYY-MM-DD, last day of the fair. Empty = companies keep access with no end date.
+  company_access_months: string; // months after the fair during which companies still see profiles and CVs
+  data_sharing_students: string;
+  data_sharing_companies: string;
 }
 
 export interface AdminEntry {

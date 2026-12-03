@@ -10,6 +10,7 @@ import { db, type Candidate, type CandidateProfileInput, type Gender, type Posit
 import { useDbQuery } from '../../lib/useDb';
 import { useProfileOptions } from '../../lib/useOptions';
 import { useSettings } from '../../lib/useSettings';
+import { companyAccessEnd, companyAccessOpen, formatAccessEnd } from '../../lib/access';
 import { useSession } from '../../App';
 import { formatDate, formatKb, isProfileComplete, isVisible } from '../../lib/candidate';
 import {
@@ -41,6 +42,7 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
   const { data: schoolList = SCHOOLS as readonly string[] } = useDbQuery(() => db.listSchools());
   const { functions: FUNCTIONS, sectors: SECTORS, languages: LANGUAGES } = useProfileOptions();
   const S = useSettings();
+  const accessEnd = companyAccessEnd(S);
 
   useEffect(() => {
     if (cand && !form) setForm(toInput(cand));
@@ -221,7 +223,17 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
 
           {!admin && <fieldset className="m-0 flex flex-col gap-4 rounded-[18px] border-2 border-ink bg-surface p-6 md:p-8">
             <legend className="px-2 text-xl font-bold">Consent</legend>
-            <p className="m-0 text-[15px] leading-relaxed text-muted">{S.consent_text} <Link to="/privacy" className="font-semibold">Read the privacy notice</Link>.</p>
+            <p className="m-0 text-[15px] leading-relaxed text-muted">{S.consent_text}</p>
+            <div className="flex flex-col gap-1 rounded-xl bg-offwhite p-4 text-sm leading-relaxed">
+              <strong className="text-ink">Who receives your data</strong>
+              <span className="text-muted">
+                {S.data_sharing_students}
+                {accessEnd && (companyAccessOpen(S)
+                  ? ` Companies can see your profile and CV until ${formatAccessEnd(accessEnd)}, then lose access.`
+                  : ` Companies lost access to profiles and CVs on ${formatAccessEnd(accessEnd)}.`)}{' '}
+                <Link to="/privacy" className="font-semibold">Read the privacy notice</Link>.
+              </span>
+            </div>
             <label htmlFor="p-consent" className="flex cursor-pointer items-start gap-3 text-[15px] font-semibold leading-normal">
               <input id="p-consent" type="checkbox" className="m-0 size-[22px] shrink-0 accent-ink"
                 checked={Boolean(cand.consent)}

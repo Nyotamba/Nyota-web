@@ -14,6 +14,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   hero_title: 'Where Europe’s MBA talent meets Africa’s employers.',
   hero_text:
     'Nyota is an association of MBA students from business schools across Europe, including {schools}. Over two days, companies hiring for Africa present their work and meet candidates.',
+  fair_end_date: '',
+  company_access_months: '3',
+  data_sharing_students:
+    'To run the fair, we share your profile, your CV and your contact details with the companies taking part and with the MBA clubs that run Nyota. Companies use them only to recruit for jobs and internships.',
+  data_sharing_companies:
+    'To run the fair, we share your company details, the names and work emails of your team, your sessions and your openings with the students taking part and with the MBA clubs that run Nyota.',
 };
 
 /** Site texts and fair details edited by owners (Owner → Settings), with the built-in defaults as fallback. */

@@ -3,6 +3,7 @@ import type { Candidate, InsightSignal, NyotaDb, Session } from './types';
 import { createSeed, DEMO_ACCOUNTS, type DemoState } from './seed';
 import { BUILTIN_OPTIONS, CONSENT_VERSION, SCHOOLS } from '../../config/constants';
 import { isProfileComplete, isVisible } from '../candidate';
+import { companyAccessOpen } from '../access';
 import { fairDayKey } from '../time';
 
 const BASE_STATE_KEY = 'nyota-demo-state-v1';
@@ -49,6 +50,8 @@ export function createDemoDb(space = ''): NyotaDb {
   for (const co of state.companies) co.premium ??= seed.companies.find((x) => x.id === co.id)?.premium ?? false;
   for (const o of state.openings ?? []) o.skills ??= seed.openings?.find((x) => x.id === o.id)?.skills ?? [];
   state.schools ??= [...SCHOOLS];
+  // Same rule as the database: companies lose access some months after the fair (Owner → Settings).
+  const accessOpen = () => companyAccessOpen({ fair_end_date: state.settings?.fair_end_date ?? '', company_access_months: state.settings?.company_access_months || '3' });
   // Sessions added to the seed later (several on one day, one clash), with Amara's registrations.
   for (const s of seed.sessions!.filter((x) => ['s4', 's5', 's6'].includes(x.id))) {
     if (state.sessions!.some((x) => x.id === s.id)) continue;
@@ -200,9 +203,11 @@ export function createDemoDb(space = ''): NyotaDb {
       return null; // demo CVs have no file: the viewer shows a placeholder page
     },
     async listVisibleCandidates() {
+      if (!accessOpen()) return [];
       return clone(state.candidates.filter(isVisible));
     },
     async listShortlist(companyId) {
+      if (!accessOpen()) return [];
       const visible = new Set(state.candidates.filter(isVisible).map((x) => x.id));
       return state.shortlists.filter((s) => s.companyId === companyId && visible.has(s.candidateId)).map((s) => s.candidateId);
     },

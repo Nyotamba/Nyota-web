@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { PublicShell } from '../components/PublicShell';
 import { useSettings } from '../lib/useSettings';
+import { companyAccessEnd, formatAccessEnd } from '../lib/access';
 
 /** The full privacy notice. The homepage only carries one line and links here. */
 export default function Privacy() {
   const S = useSettings();
+  const accessEnd = companyAccessEnd(S);
   return (
     <PublicShell>
       <div className="mx-auto flex w-full max-w-[760px] flex-col gap-10 px-4 py-12 md:py-16">
@@ -20,6 +22,15 @@ export default function Privacy() {
         <Block title="What companies see">
           Companies taking part can see verified, shared profiles. Companies whose sessions you register for, or whose openings you
           show interest in, also see your name, your profile and whether you attended.
+        </Block>
+        <Block title="Who receives your data">
+          <strong className="text-ink">Students.</strong> {S.data_sharing_students}
+          <br /><strong className="text-ink">Companies.</strong> {S.data_sharing_companies}
+        </Block>
+        <Block title="How long companies have access">
+          {accessEnd
+            ? `Companies can see profiles and CVs until ${formatAccessEnd(accessEnd)}, ${S.company_access_months} months after the fair. After that date they can no longer open them.`
+            : `Companies can see profiles and CVs until ${S.company_access_months} months after the fair. After that date they can no longer open them.`}
         </Block>
         <Block title="Your CV">
           Each CV opens through a link that expires after five minutes, and every view is recorded. We do not send CVs to companies as

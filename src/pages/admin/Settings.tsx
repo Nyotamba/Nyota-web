@@ -3,6 +3,7 @@ import { AdminShell } from './AdminShell';
 import { Notice } from '../../components/Notice';
 import { db, type SiteSettings } from '../../lib/db';
 import { useSettingsQuery } from '../../lib/useSettings';
+import { companyAccessEnd, companyAccessOpen, formatAccessEnd } from '../../lib/access';
 
 const FIELDS: { key: keyof SiteSettings; label: string; help?: string; long?: boolean }[] = [
   { key: 'forum_name', label: 'Fair name' },
@@ -24,6 +25,7 @@ export default function OwnerSettings({ embedded = false }: { embedded?: boolean
   const [notice, setNotice] = useState<{ msg: string; tone?: 'green' | 'danger' } | null>(null);
   const consentChanged = loaded && (form.consent_text !== current.consent_text);
   const versionBumped = form.consent_version !== current.consent_version;
+  const accessEnd = companyAccessEnd(form);
 
   useEffect(() => {
     if (!loaded && ready) {
@@ -35,6 +37,10 @@ export default function OwnerSettings({ embedded = false }: { embedded?: boolean
   const set = (k: keyof SiteSettings, v: string) => setForm({ ...form, [k]: v });
   const save = async (e: FormEvent) => {
     e.preventDefault();
+    if (!/^\d{1,2}$/.test(form.company_access_months.trim()) || Number(form.company_access_months) < 1) {
+      setNotice({ msg: 'Months of access after the fair: enter a whole number between 1 and 24.', tone: 'danger' });
+      return;
+    }
     if (consentChanged && !versionBumped) {
       setNotice({ msg: 'You changed the consent text: give it a new version (e.g. v2) so each student’s consent stays traceable.', tone: 'danger' });
       return;
@@ -67,6 +73,43 @@ export default function OwnerSettings({ embedded = false }: { embedded?: boolean
               {f.help && <span className="text-[13px] font-normal text-muted">{f.help}</span>}
             </label>
           ))}
+        </fieldset>
+
+        <fieldset className="card m-0 flex flex-col gap-5 p-6 md:p-8">
+          <legend className="px-2 text-xl font-bold">Company access to profiles and CVs</legend>
+          <p className="m-0 text-sm leading-relaxed text-muted">
+            After this date, companies can no longer open candidate profiles or CVs, their shortlists empty, and their session
+            attendee lists close. Students’ data stays in the database: only company access ends.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="label" htmlFor="set-fair_end_date">Last day of the fair
+              <input id="set-fair_end_date" type="date" className="field" value={form.fair_end_date} onChange={(e) => set('fair_end_date', e.target.value)} />
+              <span className="text-[13px] font-normal text-muted">Leave empty while the dates are not fixed: access stays open.</span>
+            </label>
+            <label className="label" htmlFor="set-company_access_months">Months of access after the fair
+              <input id="set-company_access_months" type="number" min={1} max={24} className="field max-w-[160px]" value={form.company_access_months}
+                onChange={(e) => set('company_access_months', e.target.value)} />
+            </label>
+          </div>
+          <p role="status" className="m-0 rounded-field bg-sand px-4 py-3 text-sm text-ink">
+            {accessEnd
+              ? `${companyAccessOpen(form) ? 'Companies can see profiles and CVs until' : 'Company access ended on'} ${formatAccessEnd(accessEnd)}.`
+              : 'No end date yet: companies keep access until you set the last day of the fair.'}
+          </p>
+        </fieldset>
+
+        <fieldset className="card m-0 flex flex-col gap-5 p-6 md:p-8">
+          <legend className="px-2 text-xl font-bold">Data sharing notices</legend>
+          <p className="m-0 text-sm leading-relaxed text-muted">
+            Tells people who receives their data. Students see theirs on their profile, next to the consent. Companies see theirs on the
+            registration form. Both appear in the privacy notice. Have your DPO check the wording.
+          </p>
+          <label className="label" htmlFor="set-data_sharing_students">Shown to students
+            <textarea id="set-data_sharing_students" rows={4} className="field resize-y leading-relaxed" value={form.data_sharing_students} onChange={(e) => set('data_sharing_students', e.target.value)} />
+          </label>
+          <label className="label" htmlFor="set-data_sharing_companies">Shown to companies
+            <textarea id="set-data_sharing_companies" rows={4} className="field resize-y leading-relaxed" value={form.data_sharing_companies} onChange={(e) => set('data_sharing_companies', e.target.value)} />
+          </label>
         </fieldset>
 
         <fieldset className="m-0 flex flex-col gap-5 rounded-[18px] border-2 border-ink bg-surface p-6 md:p-8">
