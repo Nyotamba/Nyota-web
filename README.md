@@ -51,9 +51,9 @@ Never leave a service on one student's personal address: when they graduate, the
 | Service | What for | Owner account | Second admin | Notes |
 |---|---|---|---|---|
 | Nyota Gmail `nyotamba2027@gmail.com` | Sends access codes, owns the other accounts | club | | 2-step verification on: keep the recovery phone and codes in the club's password manager. The "app password" used by Supabase is in Supabase secrets. |
-| GitHub org **Nyotamba** | The code | `nyotamba2027-stack` (club) | `Sirdec973` (2026–27 team) | Organisation owners can add people. Repository `Nyota-web`. |
-| Supabase org **Nyotamba**, project “Nyota Website” `zucuuwsisyyixjamtpep` | Database, sign-in, files, email functions | nyotamba2027@gmail.com (club) | 2026–27 team | Free plan. Invite people under Organization → Team. |
-| Vercel project `nyota-mba` | Hosting, auto-deploy from GitHub | _fill in_ | | Free (Hobby) plan = one owner. Do not pick Pro. |
+| GitHub org **Nyotamba** | The code | `nyotamba2027-stack` (club) | | Organisation owners can add people. Repository `Nyota-web`. |
+| Supabase org **Nyota**, project “Nyota Website” `zucuuwsisyyixjamtpep` | Database, sign-in, files, email functions | nyotamba2027@gmail.com (club) | | Free plan. Invite people under Organization → Team. |
+| Vercel team **Nyota-MBA**, project `nyota-mba` | Hosting, auto-deploy from GitHub | Vercel account signed in with nyotamba2027@gmail.com or GitHub `nyotamba2027-stack` (club) | | Free (Hobby) plan = one owner, so the club account is shared by the team. Do not pick Pro. |
 | Namecheap | Domain `nyota.mba` | _fill in_ | | Renew every year (expires 19 Aug 2027). Auto-renew is off. |
 
 **Never put a password, API key or the Supabase "service role" key in the code or in this README.**
