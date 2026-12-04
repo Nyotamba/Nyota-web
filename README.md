@@ -8,7 +8,8 @@ openings, virtual sessions with automatic attendance, and dashboards for the clu
 
 This README is written for **the next team running Nyota**. Read sections 1 to 4 before your first fair.
 
-- Live site: https://nyota-mba.vercel.app (target domain: nyota.mba, see section 6)
+- Live site: https://nyota.mba (also https://nyota-mba.vercel.app). DNS at Namecheap: A `@` → 76.76.21.21,
+  CNAME `www` → cname.vercel-dns.com. Keep Namecheap BasicDNS and its mail records: they forward contact@nyota.mba.
 - Code: https://github.com/Nyotamba/Nyota-web
 - Club account for every service: **nyotamba2027@gmail.com** (the Nyota Gmail, see section 2)
 
@@ -53,7 +54,7 @@ Never leave a service on one student's personal address: when they graduate, the
 | GitHub org **Nyotamba** | The code | `nyotamba2027-stack` (club) | `Sirdec973` (2026–27 team) | Organisation owners can add people. Repository `Nyota-web`. |
 | Supabase org **Nyotamba**, project “Nyota Website” `zucuuwsisyyixjamtpep` | Database, sign-in, files, email functions | nyotamba2027@gmail.com (club) | 2026–27 team | Free plan. Invite people under Organization → Team. |
 | Vercel project `nyota-mba` | Hosting, auto-deploy from GitHub | _fill in_ | | Free (Hobby) plan = one owner. Do not pick Pro. |
-| Namecheap | Domain `nyota.mba` | _fill in_ | | Renew every year. See section 6. |
+| Namecheap | Domain `nyota.mba` | _fill in_ | | Renew every year (expires 19 Aug 2027). Auto-renew is off. |
 
 **Never put a password, API key or the Supabase "service role" key in the code or in this README.**
 The publishable key in Vercel (`VITE_SUPABASE_PUBLISHABLE_KEY`) is public by design.
@@ -159,7 +160,9 @@ The advanced company insights (benchmark, matching profiles, talent pool) are sw
 
 **Before the fair**
 
-- [ ] Settings → Site settings: fair dates, year, venue, club email, homepage text.
+- [ ] Renew the nyota.mba domain at Namecheap (expires in August).
+- [ ] Settings → Site settings: fair dates, year, venue, club email, homepage text, last day of the fair
+      (companies lose access to profiles and CVs N months later).
 - [ ] Consent text: if it changes, give it a **new version** (v2, v3…). Have it approved by the DPO.
 - [ ] Settings → Lists: schools, roles, sectors, languages.
 - [ ] Invite companies (Companies), ask them to fill in their **Profile** (sector, countries and roles they hire for):
