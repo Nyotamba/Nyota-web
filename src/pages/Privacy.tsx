@@ -40,7 +40,7 @@ export default function Privacy() {
           We never ask for ethnicity, religion, health, passport or immigration status. Please leave them out of your CV too.
         </Block>
         <Block title="Optional information">
-          Gender and nationality are optional. We use them only as anonymous statistics about the talent pool. Companies never see
+          Gender is optional; nationality is required. We use them only as anonymous statistics about the talent pool. Companies never see
           them, and they are never used to filter profiles.
         </Block>
         <Block title="How we improve the fair">

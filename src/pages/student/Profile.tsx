@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { StudentShell } from './StudentShell';
 import { AdminShell } from '../admin/AdminShell';
 import { ReachCard } from '../../components/StudentInsights';
-import { ChipGroup } from '../../components/Chip';
+import { ChipPicker } from '../../components/Chip';
+import { ALL_LANGUAGES } from '../../lib/languages';
 import { Notice } from '../../components/Notice';
 import { Check, FileIcon } from '../../components/icons';
 import { db, type Candidate, type CandidateProfileInput, type Gender, type PositionType } from '../../lib/db';
@@ -138,8 +139,8 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
               </span>
             </label>}
             {!admin && (
-              <label className="label sm:col-span-2" htmlFor="p-nat">Nationality <span className="font-normal text-muted">(optional)</span>
-                <input id="p-nat" className="field" maxLength={200} placeholder="e.g. Senegalese, French" value={form.nationalities}
+              <label className="label sm:col-span-2" htmlFor="p-nat">Nationality
+                <input id="p-nat" className="field" required minLength={2} maxLength={200} placeholder="e.g. Senegalese, French" value={form.nationalities}
                   onChange={(e) => set('nationalities', e.target.value)} />
                 <span className="text-[13px] font-normal leading-snug text-muted">
                   Used only for anonymous statistics on the talent pool. Companies never see it, and it is never used to filter
@@ -152,7 +153,7 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
 
           <Fieldset legend="Your background" className="flex flex-col gap-6">
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="label" htmlFor="p-job">Current or last role
+              <label className="label" htmlFor="p-job">Most recent role
                 <input id="p-job" className="field" placeholder="Project manager" value={form.jobTitle} onChange={(e) => set('jobTitle', e.target.value)} />
               </label>
               <label className="label" htmlFor="p-employer">Employer
@@ -169,13 +170,13 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
                 <input id="p-worked" className="field" placeholder="Senegal, France" value={form.workedCountries} onChange={(e) => set('workedCountries', e.target.value)} />
               </label>
             </div>
-            <ChipGroup label="Sectors you have worked in" options={SECTORS} value={form.pastSectors} onChange={(v) => set('pastSectors', v)} />
+            <ChipPicker label="Sectors you have worked in" options={SECTORS} value={form.pastSectors} onChange={(v) => set('pastSectors', v)} />
             <p className="m-0 text-[13px] text-muted">Your professional background: what you have done, and where.</p>
           </Fieldset>
 
           <Fieldset legend="What you are looking for" className="flex flex-col gap-6">
-            <ChipGroup label="Target functions" options={FUNCTIONS} value={form.functions} onChange={(v) => set('functions', v)} />
-            <ChipGroup label="Target sectors" options={SECTORS} value={form.sectors} onChange={(v) => set('sectors', v)} />
+            <ChipPicker label="Target functions" options={FUNCTIONS} value={form.functions} onChange={(v) => set('functions', v)} />
+            <ChipPicker label="Target sectors" options={SECTORS} value={form.sectors} onChange={(v) => set('sectors', v)} />
             <div className="grid gap-4 md:grid-cols-3">
               <div className="flex flex-col gap-2">
                 <label className="label" htmlFor="p-countries">Target countries
@@ -196,12 +197,13 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
               </label>
               <label className="label" htmlFor="p-avail">Available from<input id="p-avail" className="field" type="month" value={form.availableFrom} onChange={(e) => set('availableFrom', e.target.value)} /></label>
             </div>
-            <ChipGroup label="Languages" options={LANGUAGES} value={form.languages} onChange={(v) => set('languages', v)} />
+            <ChipPicker label="Languages" options={LANGUAGES} value={form.languages} onChange={(v) => set('languages', v)}
+              otherLabel="Another language" placeholder="Start typing, then press Enter" suggestions={ALL_LANGUAGES} />
           </Fieldset>
 
-          <Fieldset legend="Your story and CV" className="flex flex-col gap-5">
+          <Fieldset legend="About and CV" className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">
-              <label className="label" htmlFor="p-story">Your story, in your own words
+              <label className="label" htmlFor="p-story">About
                 <textarea id="p-story" rows={5} maxLength={STORY_MAX_CHARS} className="field resize-y leading-[1.55]" value={form.story} onChange={(e) => set('story', e.target.value)} />
               </label>
               <div className="text-right text-[13px] tabular-nums text-muted">{form.story.length} / {STORY_MAX_CHARS.toLocaleString('en')} characters</div>

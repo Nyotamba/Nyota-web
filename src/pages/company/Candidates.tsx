@@ -39,6 +39,11 @@ export default function CompanyCandidates() {
   const [showFilters, setShowFilters] = useState(false);
 
   const COUNTRIES = useMemo(() => [...new Set((all ?? []).flatMap((c) => [...parseCountries(c.countries), ...parseCountries(c.workedCountries)]))].sort(), [all]);
+  // Students can type their own sector or language, so the filters also offer what is in the profiles.
+  const withProfiles = (list: readonly string[], pick: (c: NonNullable<typeof all>[number]) => string[]) =>
+    [...new Set([...list, ...(all ?? []).flatMap(pick)])].sort((x, y) => x.localeCompare(y, 'en'));
+  const SECTOR_OPTS = useMemo(() => withProfiles(SECTORS, (c) => c.sectors), [SECTORS, all]); // eslint-disable-line react-hooks/exhaustive-deps
+  const LANGUAGE_OPTS = useMemo(() => withProfiles(LANGUAGES, (c) => c.languages), [LANGUAGES, all]); // eslint-disable-line react-hooks/exhaustive-deps
   const update = (patch: Partial<CandidateFilters>) => { setF({ ...f, ...patch }); setPage(1); };
   const pool = useMemo(() => (all ?? []).filter((c) =>
     view === 'shortlist' ? shortlist.includes(c.id) : view === 'interested' ? interest.has(c.id) : true), [all, shortlist, interest, view]);
@@ -85,12 +90,12 @@ export default function CompanyCandidates() {
           </div>
           <label className="label" htmlFor="f-sector">Sector
             <select id="f-sector" className="field text-[15px]" value={f.sector} onChange={(e) => update({ sector: e.target.value })}>
-              <option value="">Any sector</option>{SECTORS.map((s) => <option key={s}>{s}</option>)}
+              <option value="">Any sector</option>{SECTOR_OPTS.map((s) => <option key={s}>{s}</option>)}
             </select>
           </label>
           <label className="label" htmlFor="f-lang">Language
             <select id="f-lang" className="field text-[15px]" value={f.language} onChange={(e) => update({ language: e.target.value })}>
-              <option value="">Any language</option>{LANGUAGES.map((s) => <option key={s}>{s}</option>)}
+              <option value="">Any language</option>{LANGUAGE_OPTS.map((s) => <option key={s}>{s}</option>)}
             </select>
           </label>
           <label className="label" htmlFor="f-country">Country

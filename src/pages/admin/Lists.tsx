@@ -8,9 +8,9 @@ import { useDbQuery } from '../../lib/useDb';
 type Tab = 'school' | OptionKind;
 const TABS: [Tab, string][] = [['school', 'Schools'], ['function', 'Roles'], ['sector', 'Sectors'], ['language', 'Languages']];
 const HELP: Record<OptionKind, string> = {
-  function: 'Roles students target, also used in the company filters (e.g. Strategy, Finance).',
-  sector: 'Sectors / industries students worked in or target, also used in the company filters.',
-  language: 'Languages students can pick.',
+  function: 'Roles students target, also used in the company filters (e.g. Strategy, Finance). Students can also type their own under “Other”.',
+  sector: 'Sectors / industries students worked in or target, also used in the company filters. Students can also type their own under “Other”.',
+  language: 'Common languages shown as quick picks. Students can also type any other language.',
 };
 
 /** Admin-managed lists that feed the student profile and the company filters. */

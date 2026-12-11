@@ -35,7 +35,7 @@ export function schoolList(names: string[]) {
 }
 export const CONSENT_VERSION = 'v2';
 export const CONSENT_TEXT =
-  'Nyota, an association of MBA students in Europe, runs the Nyota Africa Career Fair. With your consent, we show your profile and your CV to the companies taking part in the fair, so they can contact you about jobs and internships in or linked to Africa. Companies see your profile only once your club has verified it, and only until a few months after the fair. Your gender and nationality, if you give them, are never shown to companies. We keep your profile after the fair so you can take part in future editions. You can withdraw your consent at any time on this page: companies stop seeing your profile straight away. You can also ask us to see, correct or delete your data by writing to contact@nyota.mba, and you can complain to your data protection authority.';
+  'Nyota, an association of MBA students in Europe, runs the Nyota Africa Career Fair. With your consent, we show your profile and your CV to the companies taking part in the fair, so they can contact you about jobs and internships in or linked to Africa. Companies see your profile only once your club has verified it, and only until a few months after the fair. Your nationality and your gender, if you give it, are never shown to companies. We keep your profile after the fair so you can take part in future editions. You can withdraw your consent at any time on this page: companies stop seeing your profile straight away. You can also ask us to see, correct or delete your data by writing to contact@nyota.mba, and you can complain to your data protection authority.';
 
 export const CV_MAX_BYTES = 5 * 1024 * 1024;
 export const CV_LINK_TTL_SECONDS = 300;
@@ -43,8 +43,20 @@ export const STORY_MAX_CHARS = 1000;
 export const PAGE_SIZE = 6;
 
 // Closed lists used by the profile form and the company filters.
-export const FUNCTIONS = ['Strategy', 'Business development', 'Finance', 'Investment', 'Operations', 'Product', 'Marketing', 'Consulting'] as const;
-export const SECTORS = ['Energy', 'Infrastructure', 'Financial services', 'Consumer goods', 'Healthcare', 'Agriculture'] as const;
+// Built-in lists, used until the admin lists exist and in the demo. Live lists: Admin → Lists (migration 032 seeds them).
+export const FUNCTIONS = [
+  'Strategy', 'Business development', 'Finance', 'Investment', 'Operations', 'Product', 'Marketing', 'Consulting',
+  'General management', 'Corporate finance', 'Investment banking', 'Private equity', 'Venture capital', 'Asset management', 'Sales',
+  'Supply chain & logistics', 'Human resources', 'Technology & data', 'Project management', 'Entrepreneurship',
+  'Impact & sustainability', 'Public policy & development',
+] as const;
+export const SECTORS = [
+  'Energy', 'Infrastructure', 'Financial services', 'Consumer goods', 'Healthcare', 'Agriculture',
+  'Banking', 'Private equity & venture capital', 'Insurance', 'Fintech', 'Consulting', 'Technology', 'Telecoms', 'Mining & metals',
+  'Oil & gas', 'Real estate & construction', 'Manufacturing & industry', 'Logistics & transport', 'Retail & e-commerce',
+  'Media & entertainment', 'Education', 'Pharmaceuticals & life sciences', 'Hospitality & tourism', 'Public sector',
+  'Development finance & NGOs',
+] as const;
 export const REGIONS = ['North', 'West', 'Central', 'East', 'Southern'] as const;
 export const LANGUAGES = ['English', 'French', 'Portuguese', 'Arabic', 'Spanish', 'Swahili'] as const;
 // Students can also type a school that is not listed ("Other").

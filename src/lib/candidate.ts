@@ -48,7 +48,7 @@ export function applyFilters(list: Candidate[], f: CandidateFilters) {
   const q = f.search.trim().toLowerCase();
   const out = list.filter((c) => {
     if (q) {
-      const hay = [fullName(c), c.school, c.story, c.countries, c.workedCountries, c.jobTitle, c.employer, ...c.functions, ...c.sectors, ...c.pastSectors]
+      const hay = [fullName(c), c.school, c.story, c.countries, c.workedCountries, c.jobTitle, c.employer, ...c.functions, ...c.sectors, ...c.pastSectors, ...c.languages]
         .join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }

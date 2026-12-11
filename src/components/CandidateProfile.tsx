@@ -38,7 +38,7 @@ export function CandidateProfile({ c, top, actions, onOpenCv }: {
         {actions}
         {c.story && (
           <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-6">
-            <h2 className="overline m-0">Story</h2>
+            <h2 className="overline m-0">About</h2>
             <p className="m-0 max-w-[65ch] text-base leading-relaxed">{c.story}</p>
           </section>
         )}

@@ -87,7 +87,7 @@ export function TalentPool({ rows, forCompany = false }: { rows: TalentRow[]; fo
         <p className="m-0 max-w-[75ch] text-sm text-muted">
           {forCompany
             ? 'The verified profiles you can recruit from: their background first, then what they look for. Anonymous counts.'
-            : 'Who the students are: their professional background first, then what they look for. Anonymous counts. Gender and nationality are optional, seen by admins only, and never shown to companies.'}
+            : 'Who the students are: their professional background first, then what they look for. Anonymous counts. Gender (optional) and nationality are seen by admins only, and never shown to companies.'}
         </p>
       </div>
 
@@ -153,7 +153,7 @@ export function TalentPool({ rows, forCompany = false }: { rows: TalentRow[]; fo
             <Bars title="Programme" data={byProgramme} n={n} />
             <Bars title="Class" data={byYear} n={n} />
             {!forCompany && <Bars title="Gender" data={byGender} n={n} />}
-            {!forCompany && <Bars title="Nationality (optional)" data={nationalities} n={n} multi limit={8} />}
+            {!forCompany && <Bars title="Nationality" data={nationalities} n={n} multi limit={8} />}
             <Bars title="Languages" data={languages} n={n} multi />
           </div>
 
