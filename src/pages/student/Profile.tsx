@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { StudentShell } from './StudentShell';
 import { AdminShell } from '../admin/AdminShell';
 import { ReachCard } from '../../components/StudentInsights';
-import { ChipPicker } from '../../components/Chip';
+import { DropdownPicker } from '../../components/DropdownPicker';
 import { ALL_LANGUAGES } from '../../lib/languages';
 import { Notice } from '../../components/Notice';
 import { Check, FileIcon } from '../../components/icons';
@@ -170,13 +170,13 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
                 <input id="p-worked" className="field" placeholder="Senegal, France" value={form.workedCountries} onChange={(e) => set('workedCountries', e.target.value)} />
               </label>
             </div>
-            <ChipPicker label="Sectors you have worked in" options={SECTORS} value={form.pastSectors} onChange={(v) => set('pastSectors', v)} />
+            <DropdownPicker label="Sectors you have worked in" addLabel="Add a sector…" options={SECTORS} value={form.pastSectors} onChange={(v) => set('pastSectors', v)} />
             <p className="m-0 text-[13px] text-muted">Your professional background: what you have done, and where.</p>
           </Fieldset>
 
           <Fieldset legend="What you are looking for" className="flex flex-col gap-6">
-            <ChipPicker label="Target functions" options={FUNCTIONS} value={form.functions} onChange={(v) => set('functions', v)} />
-            <ChipPicker label="Target sectors" options={SECTORS} value={form.sectors} onChange={(v) => set('sectors', v)} />
+            <DropdownPicker label="Target functions" addLabel="Add a function…" options={FUNCTIONS} value={form.functions} onChange={(v) => set('functions', v)} />
+            <DropdownPicker label="Target sectors" addLabel="Add a sector…" options={SECTORS} value={form.sectors} onChange={(v) => set('sectors', v)} />
             <div className="grid gap-4 md:grid-cols-3">
               <div className="flex flex-col gap-2">
                 <label className="label" htmlFor="p-countries">Target countries
@@ -197,8 +197,8 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
               </label>
               <label className="label" htmlFor="p-avail">Available from<input id="p-avail" className="field" type="month" value={form.availableFrom} onChange={(e) => set('availableFrom', e.target.value)} /></label>
             </div>
-            <ChipPicker label="Languages" options={LANGUAGES} value={form.languages} onChange={(v) => set('languages', v)}
-              otherLabel="Another language" placeholder="Start typing, then press Enter" suggestions={ALL_LANGUAGES} />
+            <DropdownPicker label="Languages" addLabel="Add a language…" common={LANGUAGES} options={ALL_LANGUAGES}
+              value={form.languages} onChange={(v) => set('languages', v)} />
           </Fieldset>
 
           <Fieldset legend="About and CV" className="flex flex-col gap-5">
