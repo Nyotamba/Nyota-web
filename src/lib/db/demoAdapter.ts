@@ -31,6 +31,9 @@ const uid = (prefix: string) => `${prefix}${Date.now().toString(36)}${Math.rando
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 /** `space` keeps separate data (the admin preview uses its own, so it never touches a demo in progress). */
+/** What companies see of the nationality: only if the student chose to show it. */
+const withShown = (c: Candidate): Candidate => ({ ...c, shownNationality: c.showNationality ? c.nationalities : '' });
+
 export function createDemoDb(space = ''): NyotaDb {
   const STATE_KEY = BASE_STATE_KEY + space;
   const SESSION_KEY = BASE_SESSION_KEY + space;
@@ -172,13 +175,13 @@ export function createDemoDb(space = ''): NyotaDb {
 
     async getCandidate(id) {
       const cand = state.candidates.find((x) => x.id === id);
-      return cand ? clone(cand) : null;
+      return cand ? withShown(clone(cand)) : null;
     },
     async saveProfile(candidateId, input) {
       const cand = findCandidate(candidateId);
       Object.assign(cand, input, { updatedAt: now() });
       commit();
-      return clone(cand);
+      return withShown(clone(cand));
     },
     async setCv(candidateId, file) {
       const cand = findCandidate(candidateId);

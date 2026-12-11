@@ -39,14 +39,16 @@ export interface Candidate {
   pastSectors: string[];
   workedCountries: string;
   gender: Gender | null; // filled only for the student's own profile
-  nationalities: string; // optional, own profile only; admins see anonymous counts, companies never
+  nationalities: string; // required, own profile only; admins see anonymous counts
+  showNationality?: boolean; // own profile only: the student chose to show their nationality to companies
+  shownNationality?: string; // what companies see: the nationality, only if the student chose to show it
   cv: CvFile | null;
   consent: Consent | null;
   verifiedAt: string | null;
   updatedAt: string;
 }
 
-export type CandidateProfileInput = Omit<Candidate, 'id' | 'email' | 'cv' | 'consent' | 'verifiedAt' | 'updatedAt'>;
+export type CandidateProfileInput = Omit<Candidate, 'id' | 'email' | 'cv' | 'consent' | 'verifiedAt' | 'updatedAt' | 'shownNationality'>;
 
 export interface Company {
   id: string;

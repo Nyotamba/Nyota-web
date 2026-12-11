@@ -29,6 +29,7 @@ export function CandidateProfile({ c, top, actions, onOpenCv }: {
           <div className="flex min-w-0 flex-col gap-1">
             <h1 className="m-0 text-[28px] font-extrabold leading-tight md:text-[34px]">{name}</h1>
             <div className="text-[15px] text-muted">{c.programme} · {c.school} · {c.graduationYear}</div>
+            {c.shownNationality && <div className="text-[15px] text-muted">Nationality: {c.shownNationality}</div>}
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">

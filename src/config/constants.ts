@@ -35,7 +35,7 @@ export function schoolList(names: string[]) {
 }
 export const CONSENT_VERSION = 'v2';
 export const CONSENT_TEXT =
-  'Nyota, an association of MBA students in Europe, runs the Nyota Africa Career Fair. With your consent, we show your profile and your CV to the companies taking part in the fair, so they can contact you about jobs and internships in or linked to Africa. Companies see your profile only once your club has verified it, and only until a few months after the fair. Your nationality and your gender, if you give it, are never shown to companies. We keep your profile after the fair so you can take part in future editions. You can withdraw your consent at any time on this page: companies stop seeing your profile straight away. You can also ask us to see, correct or delete your data by writing to contact@nyota.mba, and you can complain to your data protection authority.';
+  'Nyota, an association of MBA students in Europe, runs the Nyota Africa Career Fair. With your consent, we show your profile and your CV to the companies taking part in the fair, so they can contact you about jobs and internships in or linked to Africa. Companies see your profile only once your club has verified it, and only until a few months after the fair. Your gender is never shown to companies, and your nationality only if you choose to show it. We keep your profile after the fair so you can take part in future editions. You can withdraw your consent at any time on this page: companies stop seeing your profile straight away. You can also ask us to see, correct or delete your data by writing to contact@nyota.mba, and you can complain to your data protection authority.';
 
 export const CV_MAX_BYTES = 5 * 1024 * 1024;
 export const CV_LINK_TTL_SECONDS = 300;

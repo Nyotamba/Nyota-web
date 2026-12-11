@@ -12,7 +12,9 @@ const BACKGROUND_COLS = 'job_title,employer,years_experience,past_sectors,worked
 // Background columns come with migration 007; until it has run, profiles load without them instead of failing.
 let hasBackground = true;
 const candidateCols = () => (hasBackground ? `${BASE_COLS},${BACKGROUND_COLS}` : BASE_COLS);
-const missingColumn = (err: { code?: string; message?: string } | null) => err?.code === '42703' || /does not exist/.test(err?.message ?? '');
+// 42703: unknown column in a read; PGRST204: unknown column in a write.
+const missingColumn = (err: { code?: string; message?: string } | null) =>
+  err?.code === '42703' || err?.code === 'PGRST204' || /does not exist|Could not find the '.+' column/.test(err?.message ?? '');
 /** Runs a candidates query; retries once without the background columns if the database does not have them yet. */
 async function withCols<T extends { error: { code?: string; message: string } | null }>(run: (cols: string) => PromiseLike<T>): Promise<T> {
   let res = await run(candidateCols());
@@ -282,9 +284,18 @@ export function createSupabaseDb(url: string, key: string): NyotaDb {
       const consent = s?.role === 'company' ? IMPLIED_CONSENT : await activeConsent(id);
       const c = toCandidate(row, consent, s?.candidateId === id ? s.email : '');
       if (s?.candidateId === id) {
-        const { data } = await sb.from('candidate_private').select('gender,nationalities').eq('candidate_id', id).maybeSingle();
-        c.gender = (data?.gender as Gender | undefined) ?? null;
-        c.nationalities = (data?.nationalities as string | undefined) ?? '';
+        // show_nationality comes with migration 033; read without it until it has run.
+        let res = await sb.from('candidate_private').select('gender,nationalities,show_nationality').eq('candidate_id', id).maybeSingle();
+        if (missingColumn(res.error)) res = await sb.from('candidate_private').select('gender,nationalities').eq('candidate_id', id).maybeSingle();
+        const data = res.data as { gender?: Gender; nationalities?: string; show_nationality?: boolean } | null;
+        c.gender = data?.gender ?? null;
+        c.nationalities = data?.nationalities ?? '';
+        c.showNationality = Boolean(data?.show_nationality);
+        c.shownNationality = c.showNationality ? c.nationalities : '';
+      } else {
+        // Companies and admins see a nationality only if the student chose to show it (no error before migration 033).
+        const { data } = await sb.rpc('shown_nationality', { cid: id });
+        c.shownNationality = typeof data === 'string' ? data : '';
       }
       return c;
     },
@@ -320,11 +331,15 @@ export function createSupabaseDb(url: string, key: string): NyotaDb {
       ) as unknown as CandidateRow;
       // Gender lives in a separate table companies cannot read (migration 009); skip quietly if it is not there yet.
       if (session?.role !== 'admin') {
-        await sb.from('candidate_private').upsert({ candidate_id: candidateId, gender: input.gender, nationalities: input.nationalities.trim(), updated_at: new Date().toISOString() });
+        const priv = { candidate_id: candidateId, gender: input.gender, nationalities: input.nationalities.trim(), updated_at: new Date().toISOString() };
+        const res = await sb.from('candidate_private').upsert({ ...priv, show_nationality: Boolean(input.showNationality) });
+        if (missingColumn(res.error)) await sb.from('candidate_private').upsert(priv);
       }
       const saved = toCandidate(row, await activeConsent(candidateId), session?.email ?? '');
       saved.gender = input.gender;
       saved.nationalities = input.nationalities.trim();
+      saved.showNationality = Boolean(input.showNationality);
+      saved.shownNationality = saved.showNationality ? saved.nationalities : '';
       return changed(saved);
     },
     async setCv(candidateId, file) {

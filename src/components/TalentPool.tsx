@@ -87,7 +87,7 @@ export function TalentPool({ rows, forCompany = false }: { rows: TalentRow[]; fo
         <p className="m-0 max-w-[75ch] text-sm text-muted">
           {forCompany
             ? 'The verified profiles you can recruit from: their background first, then what they look for. Anonymous counts.'
-            : 'Who the students are: their professional background first, then what they look for. Anonymous counts. Gender (optional) and nationality are seen by admins only, and never shown to companies.'}
+            : 'Who the students are: their professional background first, then what they look for. Anonymous counts. Gender (optional) and nationality are counted here anonymously. Companies see a nationality only when the student chose to show it.'}
         </p>
       </div>
 

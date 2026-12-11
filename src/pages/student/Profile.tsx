@@ -5,6 +5,7 @@ import { AdminShell } from '../admin/AdminShell';
 import { ReachCard } from '../../components/StudentInsights';
 import { DropdownPicker } from '../../components/DropdownPicker';
 import { ALL_LANGUAGES } from '../../lib/languages';
+import { ALL_COUNTRIES } from '../../lib/countries';
 import { Notice } from '../../components/Notice';
 import { Check, FileIcon } from '../../components/icons';
 import { db, type Candidate, type CandidateProfileInput, type Gender, type PositionType } from '../../lib/db';
@@ -24,9 +25,10 @@ const toInput = (c: Candidate): CandidateProfileInput => ({
   linkedinUrl: c.linkedinUrl, functions: c.functions, sectors: c.sectors, regions: c.regions, countries: c.countries,
   languages: c.languages, positionType: c.positionType, availableFrom: c.availableFrom, story: c.story,
   jobTitle: c.jobTitle, employer: c.employer, yearsExperience: c.yearsExperience, pastSectors: c.pastSectors, workedCountries: c.workedCountries,
-  gender: c.gender, nationalities: c.nationalities ?? '',
+  gender: c.gender, nationalities: c.nationalities ?? '', showNationality: Boolean(c.showNationality),
 });
 const OTHER_SCHOOL = '__other__';
+const splitList = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean);
 
 export default function StudentProfile() {
   return <ProfileEditor id={useSession()!.candidateId!} />;
@@ -56,6 +58,11 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
 
   const save = async (e?: FormEvent) => {
     e?.preventDefault();
+    if (!admin && !form.nationalities.trim()) {
+      setNotice({ msg: 'Add your nationality before saving.', tone: 'danger' });
+      document.getElementById('p-nat')?.scrollIntoView({ block: 'center' });
+      return;
+    }
     try {
       await db.saveProfile(id, form);
       setNotice({ msg: 'Profile saved', tone: 'green' });
@@ -139,14 +146,19 @@ export function ProfileEditor({ id, admin = false }: { id: string; admin?: boole
               </span>
             </label>}
             {!admin && (
-              <label className="label sm:col-span-2" htmlFor="p-nat">Nationality
-                <input id="p-nat" className="field" required minLength={2} maxLength={200} placeholder="e.g. Senegalese, French" value={form.nationalities}
-                  onChange={(e) => set('nationalities', e.target.value)} />
+              <div id="p-nat" className="flex flex-col gap-2.5 sm:col-span-2">
+                <DropdownPicker label="Nationality" addLabel="Add a nationality (country)…" options={ALL_COUNTRIES}
+                  value={splitList(form.nationalities)} onChange={(v) => set('nationalities', v.join(', '))} />
+                <label htmlFor="p-show-nat" className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-[15px]">
+                  <input id="p-show-nat" type="checkbox" className="size-[20px] shrink-0 accent-ink" checked={Boolean(form.showNationality)}
+                    onChange={(e) => set('showNationality', e.target.checked)} />
+                  Show my nationality on my profile to companies
+                </label>
                 <span className="text-[13px] font-normal leading-snug text-muted">
-                  Used only for anonymous statistics on the talent pool. Companies never see it, and it is never used to filter
-                  profiles. We never ask for your passport or immigration status.
+                  Required. If you leave the box unticked, companies never see it and we use it only for anonymous statistics.
+                  It is never used to filter profiles. We never ask for your passport or immigration status.
                 </span>
-              </label>
+              </div>
             )}
             <label className="label sm:col-span-2" htmlFor="p-li">LinkedIn URL<input id="p-li" className="field" type="url" placeholder="https://www.linkedin.com/in/…" value={form.linkedinUrl} onChange={(e) => set('linkedinUrl', e.target.value)} /></label>
           </Fieldset>
