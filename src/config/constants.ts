@@ -2,7 +2,7 @@
 // is decided — never invent a date, venue or legal text here.
 // Source: IESE Africa Business Club brand book v1.0, section 11 (event playbook) and appendix A.
 export const FORUM_NAME = 'Nyota Africa Career Fair';
-export const FORUM_DATE = 'February 2027';
+export const FORUM_DATE = '16–19 February 2027';
 export const FORUM_VENUE = 'Online';
 export const FORUM_YEAR = '2027';
 /** Who organises a session that no company runs. */
@@ -10,7 +10,7 @@ export const ORGANISER_NAME = 'Nyota';
 export const NYOTA_LINKEDIN = 'https://www.linkedin.com/company/nyota-mba';
 export const CLUB_EMAIL = 'contact@nyota.mba';
 // 2027 calendar, shown on the homepage and the company registration form.
-export const COMPANY_DEADLINE = 'the end of December';
+export const COMPANY_DEADLINE = '15 January 2027';
 export const PROFILES_OPEN = 'mid-January';
 export const EDITION_2026: [string, string][] = [
   ['250', 'MBA professionals'], ['12', 'business schools'], ['16', 'employers'], ['920', 'session registrations'],

@@ -13,7 +13,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   consent_text: CONSENT_TEXT,
   hero_title: 'Where Europe’s MBA talent meets Africa’s employers.',
   hero_text:
-    'Nyota is an association of MBA students from business schools across Europe, including {schools}. Over two days, companies hiring for Africa present their work and meet candidates.',
+    'Nyota is an association of MBA students from business schools across Europe, including {schools}. From 16 to 19 February, companies hiring for Africa present their work and meet candidates.',
   fair_end_date: '',
   company_access_months: '3',
   data_sharing_students:
